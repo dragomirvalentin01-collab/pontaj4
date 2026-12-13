@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ro" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Pontaj săptămânal sincronizat în contul tău." />
+    <title>Pontaj săptămânal</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pontaj - pagina principală">
+        <span class="logo" aria-hidden="true">📅</span>
+        <span><strong>Pontaj</strong><small id="week-label">Săptămânal</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="user-email" class="user-email" hidden></span>
+        <button id="btn-logout" class="button button-quiet" type="button" hidden>Ieșire</button>
+        <button id="theme-toggle" class="button button-quiet" type="button" aria-label="Schimbă tema">☀️</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="setup-card" class="card message-card" hidden>
+        <h1>Configurare Firebase necesară</h1>
+        <p>Adaugă datele aplicației web Firebase în <code>firebase-config.js</code>, activează Email/Parolă și creează baza Firestore. Pașii sunt în <code>README.md</code>.</p>
+        <p class="muted">Datele de configurare Firebase pentru aplicația web sunt identificatori publici; nu introduce aici chei de service account.</p>
+      </section>
+
+      <section id="loading-card" class="card message-card">
+        <p id="loading-message">Se conectează la Firebase…</p>
+      </section>
+
+      <section id="auth-card" class="card auth-card" hidden>
+        <h1>🔐 Pontajul tău, salvat în cont</h1>
+        <p class="muted">Conectează-te pentru a păstra și sincroniza pontajul între dispozitive.</p>
+        <div id="auth-error" class="notice notice-error" role="alert" hidden></div>
+        <div id="auth-info" class="notice notice-info" role="status" hidden></div>
+        <div class="auth-tabs" role="tablist" aria-label="Autentificare">
+          <button id="tab-signin" class="tab active" type="button" role="tab" aria-selected="true">Am cont</button>
+          <button id="tab-signup" class="tab" type="button" role="tab" aria-selected="false">Cont nou</button>
+        </div>
+        <form id="auth-form">
+          <label>Email
+            <input id="auth-email" type="email" autocomplete="email" placeholder="tu@exemplu.com" required />
+          </label>
+          <label>Parolă
+            <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 caractere" required />
+          </label>
+          <button id="auth-submit" class="button button-primary full" type="submit">Intră în cont</button>
+        </form>
+        <button id="reset-password" class="text-button" type="button">Am uitat parola</button>
+        <p class="small muted center">Pontajul tău este privat și legat de contul autentificat.</p>
+      </section>
+
+      <section id="app-content" hidden>
+        <nav class="card week-nav" aria-label="Navigare săptămâni">
+          <button id="prev-week" class="button arrow" type="button" aria-label="Săptămâna anterioară">‹</button>
+          <button id="week-current" class="week-current" type="button" title="Revino la săptămâna curentă">
+            <strong id="week-range">–</strong>
+            <span id="week-number" class="muted small">Săptămâna –</span>
+          </button>
+          <button id="next-week" class="button arrow" type="button" aria-label="Săptămâna următoare">›</button>
+        </nav>
+
+        <section class="card highlight" aria-label="Totalul săptămânii">
+          <div class="total-main">
+            <span class="eyebrow">Total săptămânal</span>
+            <strong id="total-hours">0,00 h</strong>
+            <span id="total-detail" class="total-detail">0:00 · 0 zile lucrate</span>
+            <div class="progress-track" aria-label="Progres către ținta săptămânală">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="target-label" class="small">0 / 38 h</span>
+          </div>
+          <div class="export-actions">
+            <button id="export-csv" class="button button-quiet small" type="button">📊 Export CSV</button>
+            <button id="print-week" class="button button-quiet small" type="button">📄 Tipărește</button>
+          </div>
+        </section>
+
+        <div class="sync-line">
+          <span id="save-status" class="save-status" role="status">Conectat</span>
+          <button id="edit-target" class="text-button small" type="button">Schimbă ținta</button>
+        </div>
+
+        <section id="days" class="days" aria-label="Pontaj pe zile"></section>
+
+        <section class="card history-card">
+          <div class="section-heading">
+            <div><h2>🗂️ Istoric săptămâni</h2><p class="muted small">Săptămânile salvate în contul tău.</p></div>
+            <button id="refresh-history" class="button button-quiet small" type="button">Reîncarcă</button>
+          </div>
+          <ul id="history" class="history-list"><li class="muted">Se încarcă istoricul…</li></ul>
+        </section>
+      </section>
+    </main>
+    <footer id="footer-note" class="footer-note" hidden>☁️ Sincronizat în contul tău</footer>
+  </body>
+</html>
