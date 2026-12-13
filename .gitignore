@@ -1,5 +1,0 @@
-.vercel
-.env*
-supabase/.temp
-*.log
-node_modules/
