@@ -5,8 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="description" content="Pontaj săptămânal sincronizat în contul tău." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pontaj" />
     <title>Pontaj săptămânal</title>
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -18,6 +25,7 @@
       </a>
       <div class="top-actions">
         <span id="user-email" class="user-email" hidden></span>
+        <button id="btn-install" class="button button-primary" type="button" hidden>Instalează</button>
         <button id="btn-logout" class="button button-quiet" type="button" hidden>Ieșire</button>
         <button id="theme-toggle" class="button button-quiet" type="button" aria-label="Schimbă tema">☀️</button>
       </div>

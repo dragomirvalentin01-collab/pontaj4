@@ -1,6 +1,10 @@
 # Pontaj săptămânal
 
-Aplicație statică pentru GitHub Pages. Autentificarea se face cu email și parolă Firebase; datele fiecărui utilizator sunt păstrate în Firestore la `users/{uid}/weeks/{YYYY-Www}`.
+Aplicație statică pentru GitHub Pages, instalabilă ca PWA pe telefon. Autentificarea se face cu email și parolă Firebase; datele fiecărui utilizator sunt păstrate în Firestore la `users/{uid}/weeks/{YYYY-Www}`.
+
+## Instalare ca PWA
+
+Deschide aplicația publicată în Chrome pe Android și apasă butonul **Instalează** din aplicație sau alege **Instalează aplicația** din meniul Chrome. După instalare, Pontaj apare pe ecranul principal și se deschide în fereastra proprie, fără bara browserului.
 
 ## Configurare Firebase
 

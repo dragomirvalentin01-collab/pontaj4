@@ -535,5 +535,33 @@ $("#theme-toggle").addEventListener("click", () => {
   localStorage.setItem("pontaj:theme", next);
 });
 document.documentElement.dataset.theme = localStorage.getItem("pontaj:theme") || "dark";
+
+let deferredInstallPrompt = null;
+const installButton = $("#btn-install");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  show(installButton, true);
+});
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  show(installButton, false);
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  show(installButton, false);
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.error("Service worker registration failed", error);
+    });
+  });
+}
+
 updateAuthMode();
 initialize();
